@@ -35,3 +35,8 @@ jobs:
 
       - name: Run tests
         run: npm test
+
+      # Git checks out CRLF line endings on Windows, which ESLint reports in every line
+      - name: Run ESLint
+        if: runner.os == 'Linux'
+        run: npx eslint .

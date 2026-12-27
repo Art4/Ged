@@ -1,0 +1,55 @@
+{
+  "main.js": {
+    "no-undef": {
+      "count": 1
+    }
+  },
+  "pages/search.js": {
+    "semi": {
+      "count": 2
+    }
+  },
+  "pages/settings.js": {
+    "semi": {
+      "count": 2
+    }
+  },
+  "src/console/application.js": {
+    "indent": {
+      "count": 1
+    }
+  },
+  "src/console/controller/cleancontroller.js": {
+    "no-dupe-else-if": {
+      "count": 1
+    },
+    "semi": {
+      "count": 2
+    }
+  },
+  "src/console/controller/listcontroller.js": {
+    "semi": {
+      "count": 1
+    }
+  },
+  "src/console/draftproperties.js": {
+    "no-unreachable": {
+      "count": 1
+    }
+  },
+  "src/console/stringinput.js": {
+    "no-redeclare": {
+      "count": 2
+    }
+  },
+  "src/window-utils.js": {
+    "semi": {
+      "count": 2
+    }
+  },
+  "webpack.config.js": {
+    "quotes": {
+      "count": 1
+    }
+  }
+}

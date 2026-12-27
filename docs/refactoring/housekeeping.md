@@ -12,6 +12,7 @@ Limit: 3 open Housekeeping merge requests
 - Updates: `npm outdated --all --json`. Check: it lists a package whose `wanted` version is newer than its `current` one. Brought up with `npm update`. Cut: one merge request for all of them.
 - Major upgrades: `npm outdated --json`. Check: it lists a package whose `latest` version has a higher major number than its `wanted` one. Cut: one merge request per package and major version.
 - Re-check the project's quality tooling: is every tool set up so far still in place and running, and is there a further one to set up? File a ticket for each gap. Check: none, on every run with nothing else to do.
+- ESLint's record of known errors (`eslint-suppressions.json`): `npx eslint .`. Check: it says that suppressions are left that do not occur anymore. Brought up with `npx eslint . --prune-suppressions`; only the record changes, never the code. Cut: one merge request.
 
 ## Left out
 
