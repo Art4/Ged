@@ -31,7 +31,7 @@ jobs:
             ${{ runner.os }}-node-
 
       - name: Install dependencies
-        run: node --version && npm install
+        run: node --version && npm ci
 
       - name: Run tests
         if: runner.os != 'Linux'
