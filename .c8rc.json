@@ -1,0 +1,15 @@
+{
+  "all": true,
+  "include": [
+    "main.js",
+    "src/**/*.js",
+    "pages/*.js",
+    "pages/assets/js/**/*.js"
+  ],
+  "reporter": [
+    "text",
+    "json-summary"
+  ],
+  "check-coverage": true,
+  "lines": 49.8
+}
