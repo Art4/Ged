@@ -140,7 +140,7 @@ describe('The application with valuemap', () => {
     for (var i = 0; i < values.length; i++) {
         describe('on method run("'+values[i][0]+'")', () => {
             var data = values[i];
-            it('emits the correct output, error and ipcRenderer calls', () => {
+            it('emits the correct output, error and ipcRenderer calls', async () => {
                 var stdin = data[0].split(' ');
                 var configFileType = data[1];
                 var expectedStdout = data[2];
@@ -178,17 +178,20 @@ describe('The application with valuemap', () => {
                     errout += chunk;
                 });
 
-                var checkExpectations = () => {
-                    expect(stdout).toBe(expectedStdout);
-                    expect(errout).toBe(expectedErrout);
-                    expect(ipcout).toBe(expectedIpcout);
-                };
-
-                output.on('ended', () => {
-                    checkExpectations();
+                // A message ends the output, an error closes it
+                var finished = new Promise((resolve) => {
+                    output.on('ended', resolve);
+                    output.on('close', resolve);
                 });
 
-                Application.create(config, fs, ipcRenderer, Logger).run(new Input(stdin), output);
+                var run = Application.create(config, fs, ipcRenderer, Logger).run(new Input(stdin), output);
+
+                // The version command writes its line without ending the output
+                await (data[0] === 'version' ? run : finished);
+
+                expect(stdout).toBe(expectedStdout);
+                expect(errout).toBe(expectedErrout);
+                expect(ipcout).toBe(expectedIpcout);
             });
         });
     }
