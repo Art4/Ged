@@ -274,7 +274,7 @@ describe('The draftpool', function() {
         var values = [
             ['23000'], // minimal
             ['23456'],
-            [getRandomArbitrary(23000,23500)],
+            ['23003'], // makes optimizeFileList() abort on its second hit, in every run
             [getRandomArbitrary(23000,23500)],
             [getRandomArbitrary(23000,23500)],
             [getRandomArbitrary(23000,23500)],
