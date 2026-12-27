@@ -1,5 +1,6 @@
 /dev-app-update.yml
 /build
+/coverage
 /dist
 /pages/dist/
 /node_modules

@@ -11,6 +11,7 @@
     "build": "electron-builder",
     "cs": "eslint --fix src/ tests/",
     "compile": "tsc",
+    "coverage": "c8 npm test",
     "deploy": "webpack --mode=production --config webpack.config.js && electron-builder",
     "pack": "electron-builder --dir",
     "publish": "webpack --mode=production --config webpack.config.js && electron-builder -p always",
