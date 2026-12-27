@@ -49,7 +49,7 @@ describe('The draftpool', function() {
                 });
         });
 
-        it('returns correct path', () => {
+        it('returns correct path when the separator is there', () => {
             var draftpool = new Draftpool(fs, Path.sep+'path'+Path.sep); // With / an the end of path
             return draftpool.findDraftByIdentifier('12345')
                 .then((draft) => {
@@ -70,7 +70,7 @@ describe('The draftpool', function() {
         );
 
         for (var i = 0; i < values.length; i++) {
-            describe('returns correct subfolder name', () => {
+            describe('returns correct subfolder name, case '+(i + 1), () => {
                 var draftpool = new Draftpool({}, '');
                 var data = values[i];
 
@@ -95,7 +95,7 @@ describe('The draftpool', function() {
         );
 
         for (var i = 0; i < values.length; i++) {
-            describe('with different arguments', () => {
+            describe('with different arguments, case '+(i + 1), () => {
                 var draftpool = new Draftpool({}, '');
                 var data = values[i];
 
@@ -199,7 +199,7 @@ describe('The draftpool', function() {
         var path = Path.sep+'base_dir'+Path.sep;
         var draftpool = new Draftpool(fs, path);
 
-        it('with correct identifier returns Draft', () => {
+        it('with correct identifier 12345 returns Draft', () => {
             return draftpool.findDraftByIdentifier('12345')
                 .then((draft) => {
                     expect(draft).toEqual(jasmine.any(Draft));
@@ -210,7 +210,7 @@ describe('The draftpool', function() {
                 });
         });
 
-        it('with correct identifier returns Draft', () => {
+        it('with correct identifier 12338 returns Draft', () => {
             return draftpool.findDraftByIdentifier('12338')
                 .then((draft) => {
                     expect(draft).toEqual(jasmine.any(Draft));
@@ -221,7 +221,7 @@ describe('The draftpool', function() {
                 });
         });
 
-        it('with correct identifier returns Draft', () => {
+        it('with correct identifier 12339 returns Draft', () => {
             return draftpool.findDraftByIdentifier('12339')
                 .then((draft) => {
                     expect(draft).toEqual(jasmine.any(Draft));
@@ -285,7 +285,7 @@ describe('The draftpool', function() {
         ];
 
         for (var i = 0; i < values.length; i++) {
-            describe('expect data and', () => {
+            describe('expect data and, case '+(i + 1), () => {
                 var fs = {
                     hitCounter: 0,
                     readdir: function(path, cb) {

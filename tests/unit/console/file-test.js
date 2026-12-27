@@ -33,7 +33,7 @@ describe('The file', function() {
         );
 
         for (var i = 0; i < values.length; i++) {
-            describe('expect data and returns', () => {
+            describe('expect data and returns, case '+(i + 1), () => {
                 var data = values[i];
                 var file = new File(data[1]);
                 var extension = (data[0] === '123.456') ? '456' : '';
@@ -73,7 +73,7 @@ describe('The file', function() {
         ];
 
         for (var i = 0; i < values.length; i++) {
-            describe('expect data and returns', () => {
+            describe('expect data and returns, case '+(i + 1), () => {
                 var path = values[i][0].replace(/\\|\//g, Path.sep);
                 var name = values[i][1];
                 var ext = values[i][2];
@@ -92,7 +92,7 @@ describe('The file', function() {
                     expect(file.getExtension()).toBe(ext);
                 });
 
-                it('returns the correct extension', () => {
+                it('returns the correct revision', () => {
                     expect(file.getRevision()).toBe(revision);
                 });
             });

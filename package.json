@@ -33,7 +33,7 @@
     "electron-builder": "~26.0.12",
     "eslint": "^9.27.0",
     "globals": "^14.0.0",
-    "jasmine": "^5.7.1",
+    "jasmine": "^7.1.0",
     "memfs": "^3.4.1",
     "mini-css-extract-plugin": "^2.6.0",
     "node-sass": "^9.0.0",

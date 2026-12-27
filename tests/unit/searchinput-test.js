@@ -53,7 +53,7 @@ describe('The SearchInput', function() {
         ];
 
         for (var i = 0; i < values.length; i++) {
-            describe('get data through the constructor', () => {
+            describe('get data through the constructor, case '+(i + 1), () => {
                 var query = values[i][0];
                 var argv = values[i][1];
                 var searchinput = new SearchInput(query);
@@ -69,7 +69,7 @@ describe('The SearchInput', function() {
         }
     });
 
-    describe('with valuemap', () => {
+    describe('with valuemap and default action', () => {
         var values = [
             ['12345', null, ['node', 'ged', 'open', '12345']],
             ['12345', '', ['node', 'ged', 'open', '12345']],
@@ -83,7 +83,7 @@ describe('The SearchInput', function() {
         ];
 
         for (var i = 0; i < values.length; i++) {
-            describe('get data and default action through the constructor', () => {
+            describe('get data and default action through the constructor, case '+(i + 1), () => {
                 var query = values[i][0];
                 var default_action = values[i][1];
                 var argv = values[i][2];

@@ -27,7 +27,7 @@ describe('The Output', function() {
         ];
 
         for (var i = 0; i < values.length; i++) {
-            describe('on method write()', () => {
+            describe('on method write(), case '+(i + 1), () => {
                 var line = values[i][0];
                 var buffer = '';
 
@@ -43,7 +43,7 @@ describe('The Output', function() {
                 });
             });
 
-            describe('on method writeLine()', () => {
+            describe('on method writeLine(), case '+(i + 1), () => {
                 var line = values[i][0];
                 var expected = line+'\n';
                 var buffer = '';

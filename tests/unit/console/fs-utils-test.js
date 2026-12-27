@@ -42,9 +42,7 @@ describe('FsUtils', function() {
             expect(fsutils.setFileWriteProtected(filepath, true)).toBe(true);
             expect(fsutils.isFileWriteProtected(filepath)).toBe(true);
         });
-    });
 
-    describe('on method setFileWriteProtected()', () => {
         it('set the file writeprotected and back again', () => {
             expect(fsutils.setFileWriteProtected(filepath, true)).toBe(true);
             expect(fsutils.isFileWriteProtected(filepath)).toBe(true);
