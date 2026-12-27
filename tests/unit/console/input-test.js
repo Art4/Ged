@@ -27,7 +27,7 @@ describe('The Input', function() {
         ];
 
         for (var i = 0; i < values.length; i++) {
-            describe('get data through the constructor', () => {
+            describe('get data through the constructor, case '+(i + 1), () => {
                 var argv = values[i][0];
                 var expected = values[i][1];
                 var input = new Input(argv);

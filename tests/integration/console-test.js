@@ -138,7 +138,7 @@ describe('The application with valuemap', () => {
     ];
 
     for (var i = 0; i < values.length; i++) {
-        describe('on method run("'+values[i][0]+'")', () => {
+        describe('on method run("'+values[i][0]+'"), case '+(i + 1), () => {
             var data = values[i];
             it('emits the correct output, error and ipcRenderer calls', async () => {
                 var stdin = data[0].split(' ');

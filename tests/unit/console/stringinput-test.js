@@ -36,7 +36,7 @@ describe('The StringInput', function() {
         ];
 
         for (var i = 0; i < values.length; i++) {
-            describe('get data through the constructor', () => {
+            describe('get data through the constructor, case '+(i + 1), () => {
                 var query = values[i][0];
                 var identifier = values[i][1];
                 var revision = values[i][2];
