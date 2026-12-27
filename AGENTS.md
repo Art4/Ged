@@ -9,6 +9,8 @@ Ged is an Electron app that is still in use on Windows. It gets no new features 
 - **No tags and no releases.** Never create a Git tag or a GitHub release, and never run `npm run publish` or `npm run deploy`. Do not raise the version in `package.json`.
 - **Pull requests only.** Every change to `main` goes through a pull request, merged with a merge commit once the test jobs on Ubuntu and Windows are green. No force-push to `main`.
 
+**Refactoring ideas.** When you notice a possible refactoring while doing other work, ask the human whether to note it. Once they agree, post it as a comment on the open Housekeeping ticket (`docs/agents/issue-tracker.md`, **Housekeeping**): where it is, what would change, and why. When two Housekeeping tickets are open, ask the human which one, and recommend the younger.
+
 ## Commands
 
 - `npm ci` installs the dependencies.
