@@ -34,7 +34,13 @@ jobs:
         run: node --version && npm install
 
       - name: Run tests
+        if: runner.os != 'Linux'
         run: npm test
+
+      # Runs the same tests and fails below the floor in .c8rc.json
+      - name: Run tests and check the coverage
+        if: runner.os == 'Linux'
+        run: npm run coverage
 
       # Git checks out CRLF line endings on Windows, which ESLint reports in every line
       - name: Run ESLint
