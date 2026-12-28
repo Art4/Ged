@@ -1,7 +1,12 @@
 {
-  "files": [
-    "src/config.js",
-    "src/console/input.js"
+  "include": [
+    "*.js",
+    "pages/**/*.js",
+    "src/**/*.js"
+  ],
+  "exclude": [
+    "*.config.js",
+    "pages/dist/"
   ],
   "compilerOptions": {
     /* Visit https://aka.ms/tsconfig.json to read more about this file */
