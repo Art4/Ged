@@ -290,13 +290,16 @@ docker compose run --rm node npm test
 ### Starten
 
 ```shell
-npm start
+docker compose build electron
+docker compose run --rm electron
 ```
+
+Ged startet dabei auf einem virtuellen Bildschirm im Container. Ein Bild davon liegt danach in `dist/app-start.png`.
 
 ### Deployment
 
 ```shell
-npm run deploy
+docker compose run --rm windows
 ```
 
 Beim Deployment wird im Ordner `dist/` eine EXE Datei erstellt, die unter Windows installiert werden kann.
