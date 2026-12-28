@@ -2,20 +2,50 @@
 #
 #   docker compose run --rm node npm ci
 #   docker compose run --rm node npm test
+#   docker compose run --rm electron     # starts the app on a virtual screen
+#   docker compose run --rm windows      # builds the installer for Windows
 
 name: ged
 
+x-container: &container
+    user: "${DOCKER_UID:-1000}:${DOCKER_GID:-1000}"
+    init: true
+    working_dir: /app
+
 services:
     node:
+        <<: *container
         image: ged-node
         build:
             context: .docker
-            dockerfile: node.Dockerfile
-        user: "${DOCKER_UID:-1000}:${DOCKER_GID:-1000}"
-        init: true
+            target: node
         volumes:
             - ./:/app
             - home:/home/ged
+
+    electron:
+        <<: *container
+        image: ged-electron
+        build:
+            context: .docker
+            target: electron
+        command: check-start
+        profiles: [app]
+        volumes:
+            - ./:/app
+            - home:/home/ged
+
+    # Brings Wine, which electron-builder needs for the installer outside Windows; about 5 GB.
+    # It gets no token of GitHub, so it can publish nothing.
+    windows:
+        <<: *container
+        image: electronuserland/builder:wine
+        environment:
+            HOME: /tmp/home
+        command: sh -c "mkdir -p /tmp/home && npx webpack --mode=production --config webpack.config.js && npx electron-builder --win --publish never"
+        profiles: [app]
+        volumes:
+            - ./:/app
 
 volumes:
     # Downloads of npm and electron-builder, kept between runs

@@ -53,6 +53,14 @@
   },
   "build": {
     "appId": "org.electron.ged",
+    "files": [
+      "**/*",
+      "!.agents",
+      "!.claude",
+      "!.docker",
+      "!coverage",
+      "!docker-compose.yml"
+    ],
     "win": {
       "icon": "pages/assets/img/icon-256.png"
     },
