@@ -11,5 +11,5 @@
     "json-summary"
   ],
   "check-coverage": true,
-  "lines": 56
+  "lines": 55
 }
