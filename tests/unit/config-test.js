@@ -155,4 +155,96 @@ describe('The Config', function() {
             expect(readSettings()).toEqual(remaining);
         });
     });
+
+    describe('with the settings of an older version', () => {
+        // Every key a step changes or removes, with a value the step does not write itself
+        const oldSettings = {
+            base_dir: 'C:\\Drawings\\',
+            dir_store_end: 'old',
+            max_revisions: 3,
+            installed_at: '2018-01-01T00:00:00.000Z',
+            autolaunch: true,
+            skip_taskbar: false,
+            default_action: 'show-in-folder',
+            last_update_check: '2020-01-01T00:00:00.000Z',
+        };
+
+        const migrate = (version) => {
+            writeSettings({...oldSettings, app_version: version});
+            new Config();
+
+            return readSettings();
+        };
+
+        // The version the settings come from, and what they are afterwards where it differs from the old ones
+        const cases = [
+            ['2.0.0-alpha.1', ['dir_store_end', 'max_revisions'], {
+                installed_at: '2018-07-13T10:00:00.000Z',
+                autolaunch: false,
+                skip_taskbar: true,
+                default_action: 'open',
+                last_update_check: now,
+            }],
+            ['2.0.0-alpha.2', ['max_revisions'], {
+                installed_at: '2018-07-13T10:00:00.000Z',
+                autolaunch: false,
+                skip_taskbar: true,
+                default_action: 'open',
+                last_update_check: now,
+            }],
+            ['2.0.0-beta.3', [], {
+                autolaunch: false,
+                skip_taskbar: true,
+                default_action: 'open',
+                last_update_check: now,
+            }],
+            ['2.0.0-beta.5', [], {
+                skip_taskbar: true,
+                default_action: 'open',
+                last_update_check: now,
+            }],
+            ['2.4.0', [], {
+                default_action: 'open',
+                last_update_check: now,
+            }],
+            ['2.10.0', [], {
+                last_update_check: now,
+            }],
+        ];
+
+        cases.forEach(([version, removed, changed]) => {
+            it('brings those of '+version+' up to date', () => {
+                const expected = {...oldSettings, ...changed, app_version: packageData.version};
+                removed.forEach((key) => delete expected[key]);
+
+                expect(migrate(version)).toEqual(expected);
+            });
+        });
+
+        it('runs a step for the version just before it', () => {
+            expect(migrate('2.0.0-beta.2').max_revisions).toBeUndefined();
+            expect(migrate('2.0.0-beta.4').autolaunch).toBe(false);
+            expect(migrate('2.3.9').skip_taskbar).toBe(true);
+            expect(migrate('2.9.9').default_action).toBe('open');
+            expect(migrate('2.14.9').last_update_check).toBe(now);
+        });
+    });
+
+    it('changes only the version in the settings of a newer version', () => {
+        writeSettings({app_version: '99.0.0', base_dir: 'C:\\Drawings\\', autolaunch: true});
+        new Config();
+
+        expect(readSettings()).toEqual({
+            app_version: packageData.version,
+            base_dir: 'C:\\Drawings\\',
+            autolaunch: true,
+        });
+    });
+
+    it('throws for settings without a version and leaves them as they are', () => {
+        writeSettings({base_dir: 'C:\\Drawings\\'});
+
+        expect(() => new Config()).toThrowError('Invalid argument not valid semver (\'\' received)');
+        expect(readSettings()).toEqual({base_dir: 'C:\\Drawings\\'});
+    });
 });
