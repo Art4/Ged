@@ -34,7 +34,7 @@
     "eslint": "^9.27.0",
     "globals": "^14.0.0",
     "jasmine": "^7.1.0",
-    "memfs": "^3.4.1",
+    "memfs": "^4.80.1",
     "mini-css-extract-plugin": "^2.10.2",
     "postcss-loader": "^7.0.2",
     "precss": "^4.0.0",
