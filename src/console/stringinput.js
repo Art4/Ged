@@ -1,4 +1,3 @@
-// @ts-nocheck
 /*
  * Ged
  * Copyright (C) 2011-2025  Artur Weigandt  https://weigandtlabs.de/kontakt
@@ -18,7 +17,11 @@
  */
 'use strict';
 
-// Constructor
+/**
+ * Constructor
+ *
+ * @param {string} query
+ */
 function StringInput(query) {
     this.query = String(query);
     this.identifier = null;
