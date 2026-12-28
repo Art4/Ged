@@ -269,14 +269,22 @@ Die folgenden Informationen beziehen sich auf die Entwicklung von Electron.
 
 ### Anforderungen
 
-- node.js 20
-- npm
+- [Docker](https://www.docker.com/) mit Docker Compose
+
+Node.js, npm und alle Werkzeuge laufen in Containern und müssen nicht installiert werden.
 
 ### Installation
 
 ```shell
-npm install
-npm run webpack
+docker compose build node
+docker compose run --rm node npm ci
+docker compose run --rm node npm run webpack
+```
+
+### Tests
+
+```shell
+docker compose run --rm node npm test
 ```
 
 ### Starten
