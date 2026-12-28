@@ -48,7 +48,7 @@ function initAppBounds() {
     let width = 150;
     let height = 120;
 
-    // Only this file writes the position, always as numbers
+    // `null` in new settings, numbers once this file has written them
     let xCustom = /** @type {number|null} */ (config.get('displayX', null));
     let yCustom = /** @type {number|null} */ (config.get('displayY', null));
 
@@ -107,10 +107,11 @@ function Utils() {}
  */
 Utils.createWindows = function(isDevEnv) {
     /**
-     * Without `null`, although the 'closed' event sets it: the app ends with that event, so nothing
-     * reads the variable afterwards. On macOS, which Ged is not built for, the app would go on.
+     * `null` once the window is closed. Code that runs later, in a timer say, has to check for it.
+     * The other handlers state that the window is there: the events of both windows and the messages
+     * of their pages come only while it is open.
      *
-     * @type {BrowserWindow}
+     * @type {BrowserWindow|null}
      */
     let mainWindow;
 
@@ -156,12 +157,12 @@ Utils.createWindows = function(isDevEnv) {
         // Dereference the window object, usually you would store windows
         // in an array if your app supports multi windows, this is the time
         // when you should delete the corresponding element.
-        mainWindow = /** @type {BrowserWindow} */ (/** @type {unknown} */ (null))
+        mainWindow = null
     });
 
     // Save new position if the window is moved.
     mainWindow.on('move', () => {
-        let windowBounds = mainWindow.getBounds();
+        let windowBounds = /** @type {BrowserWindow} */ (mainWindow).getBounds();
         let lastChangeOfBounds = Date.now();
         appBounds.createdAt = lastChangeOfBounds;
 
@@ -181,16 +182,21 @@ Utils.createWindows = function(isDevEnv) {
 
     // Focus search field on focus window
     mainWindow.on('focus', () => {
-        Utils.changeWindowOpacity(mainWindow.getOpacity(), 1, function(opacity) {
+        Utils.changeWindowOpacity(/** @type {BrowserWindow} */ (mainWindow).getOpacity(), 1, function(opacity) {
             mainWindow && mainWindow.setOpacity(opacity);
         });
-        mainWindow.webContents.send('windowgetfocused');
+        /** @type {BrowserWindow} */ (mainWindow).webContents.send('windowgetfocused');
     });
 
     // Focus search field on focus window
     mainWindow.on('blur', () => {
         // wait 100ms to avoid racecondition with mouseover event
         setTimeout(function() {
+            // The window can be closed by now
+            if (! mainWindow) {
+                return;
+            }
+
             Utils.changeWindowOpacity(mainWindow.getOpacity(), /** @type {number} */ (config.get('opacity', 1)), function(opacity) {
                 mainWindow && mainWindow.setOpacity(opacity);
             });
@@ -198,25 +204,30 @@ Utils.createWindows = function(isDevEnv) {
     });
 
     ipcMain.on('windowisfocused', function (e) {
-        e.returnValue = mainWindow.isFocused();
+        e.returnValue = /** @type {BrowserWindow} */ (mainWindow).isFocused();
     });
 
     ipcMain.on('getopacity', function (e) {
-        e.returnValue = mainWindow.getOpacity();
+        e.returnValue = /** @type {BrowserWindow} */ (mainWindow).getOpacity();
     });
 
     ipcMain.on('setopacity', function (e) {
-        if (! mainWindow.isFocused()) {
-            Utils.changeWindowOpacity(mainWindow.getOpacity(), /** @type {number} */ (config.get('opacity', 1)), function(opacity) {
+        if (! /** @type {BrowserWindow} */ (mainWindow).isFocused()) {
+            Utils.changeWindowOpacity(/** @type {BrowserWindow} */ (mainWindow).getOpacity(), /** @type {number} */ (config.get('opacity', 1)), function(opacity) {
                 mainWindow && mainWindow.setOpacity(opacity);
             });
         }
     });
 
     ipcMain.on('removeopacity', function (e) {
-        if (! mainWindow.isFocused()) {
+        if (! /** @type {BrowserWindow} */ (mainWindow).isFocused()) {
             // wait 100ms to avoid racecondition with mouseover event
             setTimeout(function() {
+                // The window can be closed by now
+                if (! mainWindow) {
+                    return;
+                }
+
                 Utils.changeWindowOpacity(mainWindow.getOpacity(), 1, function(opacity) {
                     mainWindow && mainWindow.setOpacity(opacity);
                 });
@@ -225,7 +236,7 @@ Utils.createWindows = function(isDevEnv) {
     });
 
     ipcMain.on('closeapp', function (e) {
-        mainWindow.close();
+        /** @type {BrowserWindow} */ (mainWindow).close();
     });
 
     /** @type {BrowserWindow|null} */
@@ -235,7 +246,7 @@ Utils.createWindows = function(isDevEnv) {
         settingsWindow = new BrowserWindow({
             width: 600,
             height: 800,
-            parent: mainWindow,
+            parent: /** @type {BrowserWindow} */ (mainWindow),
             modal: true,
             frame: true,
             skipTaskbar: false,
@@ -262,7 +273,7 @@ Utils.createWindows = function(isDevEnv) {
 
         // Trigger to mainWindow if settingspage is closed
         settingsWindow.on('close', () => {
-            mainWindow.webContents.send('settingspageclosed');
+            /** @type {BrowserWindow} */ (mainWindow).webContents.send('settingspageclosed');
         });
 
         settingsWindow.loadFile('pages/settings.html');
@@ -275,9 +286,9 @@ Utils.createWindows = function(isDevEnv) {
 
     ipcMain.on('closesettingspage', function (e) {
         if (settingsWindow) {
-            mainWindow.setAlwaysOnTop(/** @type {boolean} */ (config.get('always_foreground', true)));
-            mainWindow.setOpacity(/** @type {number} */ (config.get('opacity', 1)));
-            mainWindow.setSkipTaskbar(/** @type {boolean} */ (config.get('skip_taskbar', true)));
+            /** @type {BrowserWindow} */ (mainWindow).setAlwaysOnTop(/** @type {boolean} */ (config.get('always_foreground', true)));
+            /** @type {BrowserWindow} */ (mainWindow).setOpacity(/** @type {number} */ (config.get('opacity', 1)));
+            /** @type {BrowserWindow} */ (mainWindow).setSkipTaskbar(/** @type {boolean} */ (config.get('skip_taskbar', true)));
 
             // setup Autolaunch
             app.setLoginItemSettings({
