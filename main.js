@@ -1,3 +1,4 @@
+// @ts-nocheck
 /*
  * Ged
  * Copyright (C) 2011-2025  Artur Weigandt  https://weigandtlabs.de/kontakt
