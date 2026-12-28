@@ -13,6 +13,17 @@ Ged is an Electron app that is still in use on Windows. It gets no new features 
 
 ## Commands
 
-- `npm ci` installs the dependencies.
-- `npm test` runs the type check and the Jasmine tests. It has to pass on Linux and on Windows.
-- `npm run webpack` builds the assets of the pages into `pages/dist/`.
+**Node.js, npm and every tool run only in Docker, never on the host.** That holds for `npm`, `npx` and `node`, for each tool from `node_modules/`, and for a quick check too. Wherever a text of this project or a tool's own help names such a command, put `docker compose run --rm node` in front of it:
+
+| Command | What it does |
+| --- | --- |
+| `docker compose build node` | builds the image, once and after a change under `.docker/` |
+| `docker compose run --rm node npm ci` | installs the dependencies |
+| `docker compose run --rm node npm test` | runs the type check and the Jasmine tests; they have to pass on Linux and on Windows |
+| `docker compose run --rm node npm run coverage` | runs the same tests and fails below the floor in `.c8rc.json` |
+| `docker compose run --rm node npx eslint .` | runs ESLint |
+| `docker compose run --rm node npm run webpack` | builds the assets of the pages into `pages/dist/` |
+
+- The container sees this folder alone, as `/app`. For a copy of the repository elsewhere, a Git worktree say, run the command in that folder: it has the same `docker-compose.yml`. Temporary files a tool has to read go into a folder Git ignores.
+- It runs as the user `1000:1000`. Set `DOCKER_UID` and `DOCKER_GID` where yours differs.
+- The GitHub workflow runs without Docker, since it tests on Windows too. Its `node-version` and the version in `.docker/node.Dockerfile` are raised together.

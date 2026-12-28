@@ -1,0 +1,22 @@
+# Node.js, npm and every tool run in containers, never on the host. See AGENTS.md.
+#
+#   docker compose run --rm node npm ci
+#   docker compose run --rm node npm test
+
+name: ged
+
+services:
+    node:
+        image: ged-node
+        build:
+            context: .docker
+            dockerfile: node.Dockerfile
+        user: "${DOCKER_UID:-1000}:${DOCKER_GID:-1000}"
+        init: true
+        volumes:
+            - ./:/app
+            - home:/home/ged
+
+volumes:
+    # Downloads of npm and electron-builder, kept between runs
+    home:

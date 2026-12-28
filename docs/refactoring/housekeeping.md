@@ -6,6 +6,8 @@ ticket as comments.
 
 Limit: 3 open Housekeeping merge requests
 
+Every `npm` and `npx` command below runs in Docker, with `docker compose run --rm node` in front of it (`AGENTS.md`, *Commands*).
+
 ## Entries
 
 - Security: `npm audit`. Check: it reports an advisory that no open issue names. Brought up with `npm audit fix`, run again until it changes nothing, never with `--force`, which also installs older versions. For what is left, per package of `package.json`: a newer major version without the advisories is installed with `npm install <package>@<version>`; where there is none, the package gets an issue that names the advisories. A version that needs a newer Node.js than the test workflow uses (npm warns with `EBADENGINE`) is not taken: the range of the package that brings it is narrowed in `package.json` to releases that fit, for example `~26.0.12` instead of `^26.0.12`, and the command is run again. The package gets an issue that names the Node.js version it waits for, the range to restore and the advisories that stay. Cut: one merge request for all of them.
