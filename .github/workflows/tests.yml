@@ -46,3 +46,7 @@ jobs:
       - name: Run ESLint
         if: runner.os == 'Linux'
         run: npx eslint .
+
+      # The tests load the sources, so they stay green when an update or a moved file breaks the build
+      - name: Build the assets of the pages
+        run: npm run webpack
