@@ -1,4 +1,3 @@
-// @ts-nocheck
 /*
  * Ged
  * Copyright (C) 2011-2025  Artur Weigandt  https://weigandtlabs.de/kontakt
@@ -21,8 +20,26 @@ const {app, BrowserWindow, ipcMain, Menu, MenuItem, nativeImage, screen, shell} 
 const Config = require('./config.js');
 const config = new Config();
 
-let appBounds = {};
+/**
+ * The place of the search window, and when it was last changed
+ *
+ * @typedef {import('electron').Rectangle & {createdAt: number}} AppBounds
+ */
 
+/**
+ * `enableRemoteModule` is a setting Electron dropped with version 14 and its types no longer name.
+ *
+ * @typedef {import('electron').WebPreferences & {enableRemoteModule: boolean}} WebPreferences
+ */
+
+// Empty only until initAppBounds() fills it, before anything reads it
+let appBounds = /** @type {AppBounds} */ ({});
+
+/**
+ * @param {number} screenSize
+ * @param {number} windowSize
+ * @return {number}
+ */
 let calcCoor = function(screenSize, windowSize) {
     return Math.floor(screenSize / 2) - Math.floor(windowSize / 2);
 };
@@ -31,8 +48,9 @@ function initAppBounds() {
     let width = 150;
     let height = 120;
 
-    let xCustom = config.get('displayX', null);
-    let yCustom = config.get('displayY', null);
+    // `null` in new settings, numbers once this file has written them
+    let xCustom = /** @type {number|null} */ (config.get('displayX', null));
+    let yCustom = /** @type {number|null} */ (config.get('displayY', null));
 
     if (xCustom === null) {
         xCustom = calcCoor(screen.getPrimaryDisplay().workAreaSize.width, width);
@@ -67,6 +85,11 @@ function initAppBounds() {
     }
 }
 
+/**
+ * @param {import('electron').Rectangle} boundsA
+ * @param {import('electron').Rectangle} boundsB
+ * @return {boolean}
+ */
 function isBoundsWithinBounds(boundsA, boundsB) {
     return (
         boundsA.x >= boundsB.x
@@ -78,7 +101,18 @@ function isBoundsWithinBounds(boundsA, boundsB) {
 
 function Utils() {}
 
+/**
+ * @param {boolean} isDevEnv
+ * @return {BrowserWindow} the search window
+ */
 Utils.createWindows = function(isDevEnv) {
+    /**
+     * `null` once the window is closed. Code that runs later, in a timer say, has to check for it.
+     * The other handlers state that the window is there: the events of both windows and the messages
+     * of their pages come only while it is open.
+     *
+     * @type {BrowserWindow|null}
+     */
     let mainWindow;
 
     initAppBounds();
@@ -94,20 +128,20 @@ Utils.createWindows = function(isDevEnv) {
         movable: true,
         minimizable: false,
         maximizable: false,
-        alwaysOnTop: config.get('always_foreground', true),
+        alwaysOnTop: /** @type {boolean} */ (config.get('always_foreground', true)),
         fullscreenable: false,
-        skipTaskbar: config.get('skip_taskbar', true),
+        skipTaskbar: /** @type {boolean} */ (config.get('skip_taskbar', true)),
         focusable: true, // Must be true, or input fields are no longer focusable
         icon: nativeImage.createFromPath(`${app.getAppPath()}/pages/assets/img/icon-256.png`),
         acceptFirstMouse: true,
         backgroundColor: '#00007bff',
         transparent: true,
-        opacity: config.get('opacity', 1),
-        webPreferences: {
+        opacity: /** @type {number} */ (config.get('opacity', 1)),
+        webPreferences: /** @type {WebPreferences} */ ({
             contextIsolation: false,
             enableRemoteModule: true,
             nodeIntegration: true
-        },
+        }),
     });
 
     // and load the index.html of the app.
@@ -128,7 +162,7 @@ Utils.createWindows = function(isDevEnv) {
 
     // Save new position if the window is moved.
     mainWindow.on('move', () => {
-        let windowBounds = mainWindow.getBounds();
+        let windowBounds = /** @type {BrowserWindow} */ (mainWindow).getBounds();
         let lastChangeOfBounds = Date.now();
         appBounds.createdAt = lastChangeOfBounds;
 
@@ -148,10 +182,10 @@ Utils.createWindows = function(isDevEnv) {
 
     // Focus search field on focus window
     mainWindow.on('focus', () => {
-        Utils.changeWindowOpacity(mainWindow.getOpacity(), 1, function(opacity) {
+        Utils.changeWindowOpacity(/** @type {BrowserWindow} */ (mainWindow).getOpacity(), 1, function(opacity) {
             mainWindow && mainWindow.setOpacity(opacity);
         });
-        mainWindow.webContents.send('windowgetfocused');
+        /** @type {BrowserWindow} */ (mainWindow).webContents.send('windowgetfocused');
     });
 
     // Focus search field on focus window
@@ -163,30 +197,30 @@ Utils.createWindows = function(isDevEnv) {
                 return;
             }
 
-            Utils.changeWindowOpacity(mainWindow.getOpacity(), config.get('opacity', 1), function(opacity) {
+            Utils.changeWindowOpacity(mainWindow.getOpacity(), /** @type {number} */ (config.get('opacity', 1)), function(opacity) {
                 mainWindow && mainWindow.setOpacity(opacity);
             });
         }, 100);
     });
 
     ipcMain.on('windowisfocused', function (e) {
-        e.returnValue = mainWindow.isFocused();
+        e.returnValue = /** @type {BrowserWindow} */ (mainWindow).isFocused();
     });
 
     ipcMain.on('getopacity', function (e) {
-        e.returnValue = mainWindow.getOpacity();
+        e.returnValue = /** @type {BrowserWindow} */ (mainWindow).getOpacity();
     });
 
     ipcMain.on('setopacity', function (e) {
-        if (! mainWindow.isFocused()) {
-            Utils.changeWindowOpacity(mainWindow.getOpacity(), config.get('opacity', 1), function(opacity) {
+        if (! /** @type {BrowserWindow} */ (mainWindow).isFocused()) {
+            Utils.changeWindowOpacity(/** @type {BrowserWindow} */ (mainWindow).getOpacity(), /** @type {number} */ (config.get('opacity', 1)), function(opacity) {
                 mainWindow && mainWindow.setOpacity(opacity);
             });
         }
     });
 
     ipcMain.on('removeopacity', function (e) {
-        if (! mainWindow.isFocused()) {
+        if (! /** @type {BrowserWindow} */ (mainWindow).isFocused()) {
             // wait 100ms to avoid racecondition with mouseover event
             setTimeout(function() {
                 // The window can be closed by now
@@ -202,27 +236,28 @@ Utils.createWindows = function(isDevEnv) {
     });
 
     ipcMain.on('closeapp', function (e) {
-        mainWindow.close();
+        /** @type {BrowserWindow} */ (mainWindow).close();
     });
 
+    /** @type {BrowserWindow|null} */
     var settingsWindow = null;
 
     ipcMain.on('opensettingspage', function (e) {
         settingsWindow = new BrowserWindow({
             width: 600,
             height: 800,
-            parent: mainWindow,
+            parent: /** @type {BrowserWindow} */ (mainWindow),
             modal: true,
             frame: true,
             skipTaskbar: false,
             autoHideMenuBar: true,
             backgroundColor: '#ffffff',
             icon: nativeImage.createFromPath(`${app.getAppPath()}/pages/assets/img/icon-256.png`),
-            webPreferences: {
+            webPreferences: /** @type {WebPreferences} */ ({
                 contextIsolation: false,
                 enableRemoteModule: true,
                 nodeIntegration: true
-            },
+            }),
             show: false,
         });
 
@@ -231,13 +266,14 @@ Utils.createWindows = function(isDevEnv) {
         settingsWindow.center();
 
         settingsWindow.once('ready-to-show', () => {
-            settingsWindow.show();
+            // Set above, and unset only by a button of the page, which cannot be clicked before this
+            /** @type {BrowserWindow} */ (settingsWindow).show();
             // settingsWindow.focus();
         });
 
         // Trigger to mainWindow if settingspage is closed
         settingsWindow.on('close', () => {
-            mainWindow.webContents.send('settingspageclosed');
+            /** @type {BrowserWindow} */ (mainWindow).webContents.send('settingspageclosed');
         });
 
         settingsWindow.loadFile('pages/settings.html');
@@ -250,13 +286,13 @@ Utils.createWindows = function(isDevEnv) {
 
     ipcMain.on('closesettingspage', function (e) {
         if (settingsWindow) {
-            mainWindow.setAlwaysOnTop(config.get('always_foreground', true));
-            mainWindow.setOpacity(config.get('opacity', 1));
-            mainWindow.setSkipTaskbar(config.get('skip_taskbar', true));
+            /** @type {BrowserWindow} */ (mainWindow).setAlwaysOnTop(/** @type {boolean} */ (config.get('always_foreground', true)));
+            /** @type {BrowserWindow} */ (mainWindow).setOpacity(/** @type {number} */ (config.get('opacity', 1)));
+            /** @type {BrowserWindow} */ (mainWindow).setSkipTaskbar(/** @type {boolean} */ (config.get('skip_taskbar', true)));
 
             // setup Autolaunch
             app.setLoginItemSettings({
-                openAtLogin: config.get('autolaunch', true),
+                openAtLogin: /** @type {boolean} */ (config.get('autolaunch', true)),
             });
 
             settingsWindow.close();
@@ -285,7 +321,8 @@ Utils.createWindows = function(isDevEnv) {
     contextMenu.append(new MenuItem({label: 'Ausschneiden', role: 'cut'}));
     // contextMenu.append(new MenuItem({label: 'Löschen', role: 'delete'}));
     contextMenu.append(new MenuItem({type: 'separator'}));
-    contextMenu.append(new MenuItem({label: 'Alle auswählen', role: 'selectall'}));
+    // Electron takes a role in any case, its types name this one as 'selectAll' only
+    contextMenu.append(new MenuItem({label: 'Alle auswählen', role: /** @type {'selectAll'} */ (/** @type {string} */ ('selectall'))}));
 
     ipcMain.on('showcontextmenu', function (e) {
         contextMenu.popup();
@@ -294,11 +331,22 @@ Utils.createWindows = function(isDevEnv) {
     return mainWindow;
 };
 
+/**
+ * @param {number} startOpacity
+ * @param {number} endOpacity
+ * @param {(opacity: number) => void} changeOpacityCallback
+ */
 Utils.changeWindowOpacity = function(startOpacity, endOpacity, changeOpacityCallback) {
     var diffOpacity = endOpacity - startOpacity;
     var increaseOpacity = (diffOpacity > 0);
     var steps = Math.abs(Math.floor(diffOpacity/0.1));
 
+    /**
+     * @param {number} currentOpacity
+     * @param {number} endOpacity
+     * @param {number} currentStep
+     * @param {number} steps
+     */
     function changeOpacity(currentOpacity, endOpacity, currentStep, steps) {
         if (currentStep >= steps) {
             changeOpacityCallback(endOpacity);

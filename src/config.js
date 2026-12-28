@@ -140,9 +140,10 @@ function Config() {
 /**
  * get a value by key
  *
+ * @template {string|boolean|number|null} T
  * @param {string} key
- * @param {string|boolean|number} def
- * @return {string|boolean|number}
+ * @param {T} def
+ * @return {string|boolean|number|T}
  */
 Config.prototype.get = function(key, def) {
     var value = store.get(key, def);
