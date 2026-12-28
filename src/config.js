@@ -17,7 +17,7 @@
  */
 'use strict';
 
-const Store = require('electron-store');
+const Store = require('electron-store').default;
 const packageData = require('../package.json');
 const compareVersions = require('compare-versions');
 
