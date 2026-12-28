@@ -17,13 +17,25 @@
  */
 'use strict';
 
-const Store = require('electron-store');
+const Store = require('electron-store').default;
 const packageData = require('../package.json');
 const compareVersions = require('compare-versions');
+
+/**
+ * Read the content of a settings file. By default electron-store skips a byte order mark and takes
+ * everything that is not an object as empty settings, which would then be replaced by the default ones.
+ *
+ * @param {string} text
+ * @return {Record<string, any>}
+ */
+function deserialize(text) {
+    return {...JSON.parse(text)};
+}
 
 /** @type {Store} */
 var store = new Store({
     name: 'config_0',
+    deserialize,
 });
 
 /**
@@ -101,6 +113,7 @@ function Config() {
 
     store = new Store({
         name: 'config_'+configVersion,
+        deserialize,
     });
 
     if (store.size === 0) {

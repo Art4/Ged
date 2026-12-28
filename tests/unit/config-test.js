@@ -241,6 +241,25 @@ describe('The Config', function() {
         });
     });
 
+    describe('with a file that holds no usable settings', () => {
+        const cases = [
+            ['a list', '["x"]', 'Invalid argument not valid semver (\'\' received)'],
+            ['a text', '"abc"', 'Invalid argument not valid semver (\'\' received)'],
+            ['nothing', '', 'Unexpected end of JSON input'],
+            ['a byte order mark before the settings', '\ufeff{"app_version":"2.15.0"}', /^Unexpected token '\ufeff'/],
+        ];
+
+        cases.forEach(([name, content, message]) => {
+            it('throws for '+name+' and leaves the file as it is', () => {
+                const file = path.join(directory, 'config_1.json');
+                fs.writeFileSync(file, content);
+
+                expect(() => new Config()).toThrowError(message);
+                expect(fs.readFileSync(file, 'utf8')).toBe(content);
+            });
+        });
+    });
+
     it('throws for settings without a version and leaves them as they are', () => {
         writeSettings({base_dir: 'C:\\Drawings\\'});
 
