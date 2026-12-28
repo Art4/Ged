@@ -59,7 +59,8 @@
       "!.claude",
       "!.docker",
       "!coverage",
-      "!docker-compose.yml"
+      "!docker-compose.yml",
+      "!Makefile"
     ],
     "win": {
       "icon": "pages/assets/img/icon-256.png"
