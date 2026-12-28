@@ -26,6 +26,7 @@ Ged is an Electron app that is still in use on Windows. It gets no new features 
 | `docker compose run --rm electron` | starts the app on a virtual screen, fails when it does not come up or reports an error, and leaves a picture in `dist/app-start.png`; needs the assets of the pages, and `docker compose build electron` once |
 | `docker compose run --rm windows` | builds the assets and the installer for Windows into `dist/`, with Wine; the first call downloads an image of about 5 GB. It publishes nothing. Only for a change to Electron, electron-builder or the packaging, or when a human asks |
 
+- The `Makefile` has short forms of these commands, such as `make test`; `make` alone lists them.
 - The container sees this folder alone, as `/app`. For a copy of the repository elsewhere, a Git worktree say, run the command in that folder: it has the same `docker-compose.yml`. Temporary files a tool has to read go into a folder Git ignores.
-- It runs as the user `1000:1000`. Set `DOCKER_UID` and `DOCKER_GID` where yours differs.
+- It runs as the user `1000:1000`. Set `DOCKER_UID` and `DOCKER_GID` where yours differs; `make` does that by itself.
 - The GitHub workflow runs without Docker, since it tests on Windows too. Its `node-version` and the version in `.docker/Dockerfile` are raised together; the image of `windows` brings a Node.js of its own.

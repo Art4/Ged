@@ -270,28 +270,28 @@ Die folgenden Informationen beziehen sich auf die Entwicklung von Electron.
 ### Anforderungen
 
 - [Docker](https://www.docker.com/) mit Docker Compose
+- `make`
 
-Node.js, npm und alle Werkzeuge laufen in Containern und müssen nicht installiert werden.
+Node.js, npm und alle Werkzeuge laufen in Containern und müssen nicht installiert werden. `make` ohne Ziel listet alle Kurzbefehle auf; die Befehle dahinter stehen im `Makefile`.
 
 ### Installation
 
 ```shell
-docker compose build node
-docker compose run --rm node npm ci
-docker compose run --rm node npm run webpack
+make build
+make install
+make webpack
 ```
 
 ### Tests
 
 ```shell
-docker compose run --rm node npm test
+make test
 ```
 
 ### Starten
 
 ```shell
-docker compose build electron
-docker compose run --rm electron
+make start
 ```
 
 Ged startet dabei auf einem virtuellen Bildschirm im Container. Ein Bild davon liegt danach in `dist/app-start.png`.
@@ -299,7 +299,7 @@ Ged startet dabei auf einem virtuellen Bildschirm im Container. Ein Bild davon l
 ### Deployment
 
 ```shell
-docker compose run --rm windows
+make installer
 ```
 
 Beim Deployment wird im Ordner `dist/` eine EXE Datei erstellt, die unter Windows installiert werden kann.
