@@ -1,4 +1,3 @@
-// @ts-nocheck
 /*
  * Ged
  * Copyright (C) 2011-2025  Artur Weigandt  https://weigandtlabs.de/kontakt
@@ -18,7 +17,18 @@
  */
 'use strict';
 
-// Constructor
+/**
+ * @typedef {import('./file.js')} File
+ */
+
+/**
+ * Constructor
+ *
+ * @param {string} identifier
+ * @param {string} path the folder of the files, with a separator at its end
+ * @param {File[]} files
+ * @param {File|null} [nearestFile]
+ */
 function Draft(identifier, path, files, nearestFile) {
     this.identifier = String(identifier);
     this.path = path;

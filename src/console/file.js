@@ -1,4 +1,3 @@
-// @ts-nocheck
 /*
  * Ged
  * Copyright (C) 2011-2025  Artur Weigandt  https://weigandtlabs.de/kontakt
@@ -20,18 +19,23 @@
 
 const Path = require('path');
 
-// Constructor
+/**
+ * Constructor
+ *
+ * @param {string} path
+ */
 function File(path) {
     this.path = String(path).replace(/\\|\//g, Path.sep);
 
     var parts = this.path.split(Path.sep);
 
     // could be 12345.tif, 12345-R1.dft or 12345-R3_layout.stp
-    this.filename = parts.pop();
+    // split() returns at least one part, so there is always one to take
+    this.filename = /** @type {string} */ (parts.pop());
 
     parts = this.filename.split('.');
 
-    this.extension = (parts.length > 1 && parts[0] !== '') ? parts.pop() : '';
+    this.extension = (parts.length > 1 && parts[0] !== '') ? /** @type {string} */ (parts.pop()) : '';
 
     this.revision = null;
 
