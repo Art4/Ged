@@ -158,6 +158,11 @@ Utils.createWindows = function(isDevEnv) {
     mainWindow.on('blur', () => {
         // wait 100ms to avoid racecondition with mouseover event
         setTimeout(function() {
+            // The window can be closed by now
+            if (! mainWindow) {
+                return;
+            }
+
             Utils.changeWindowOpacity(mainWindow.getOpacity(), config.get('opacity', 1), function(opacity) {
                 mainWindow && mainWindow.setOpacity(opacity);
             });
@@ -184,6 +189,11 @@ Utils.createWindows = function(isDevEnv) {
         if (! mainWindow.isFocused()) {
             // wait 100ms to avoid racecondition with mouseover event
             setTimeout(function() {
+                // The window can be closed by now
+                if (! mainWindow) {
+                    return;
+                }
+
                 Utils.changeWindowOpacity(mainWindow.getOpacity(), 1, function(opacity) {
                     mainWindow && mainWindow.setOpacity(opacity);
                 });

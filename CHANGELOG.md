@@ -6,7 +6,9 @@ Das Format basiert auf [Keep a Changelog](http://keepachangelog.com/en/1.0.0/).
 
 ## [Unreleased](https://github.com/Art4/Ged/compare/v2.15.0...HEAD)
 
-Noch nichts.
+### Fixed
+
+- Wird das Suchfenster kurz nach dem Verlust des Fokus geschlossen, erscheint keine Fehlermeldung mehr.
 
 ## [2.15.0 - 2025-08-20](https://github.com/Art4/Ged/compare/v2.14.0...v2.15.0)
 
