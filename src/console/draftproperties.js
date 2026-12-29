@@ -65,8 +65,6 @@ DraftProperties.prototype.fromFilePath = function(path) {
             resolve(parsePropExeResult(`filename: ${data}`));
         });
     });
-
-    return this.files;
 };
 
 // export the class
