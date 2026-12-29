@@ -1,4 +1,3 @@
-// @ts-nocheck
 /*
  * Ged
  * Copyright (C) 2011-2025  Artur Weigandt  https://weigandtlabs.de/kontakt
@@ -29,6 +28,7 @@ const packageData = require('./package.json');
 
 // Keep a global reference of the window object, if you don't, the window will
 // be closed automatically when the JavaScript object is garbage collected.
+/** @type {import('electron').BrowserWindow|undefined} */
 let mainWindow;
 
 // Ged is EOL (End of Life) since 2025-10-01, so we will not check for updates anymore.
@@ -92,7 +92,7 @@ app.on('ready', function createMainWindow () {
         let results = [];
 
         // show warning if last update check was more than 30 days ago
-        if (Date.now() - 30 * 24 * 60 * 60 * 1000 > Date.parse(config.get('last_update_check', new Date().toISOString()))) {
+        if (Date.now() - 30 * 24 * 60 * 60 * 1000 > Date.parse(/** @type {string} */ (config.get('last_update_check', new Date().toISOString())))) {
             results.push({
                 type: 'https://github.com/Art4/Ged?tab=readme-ov-file#update-server-nicht-erreichbar',
                 title: 'Update-Server nicht erreichbar',
