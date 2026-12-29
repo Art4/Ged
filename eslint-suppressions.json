@@ -9,11 +9,6 @@
       "count": 2
     }
   },
-  "src/console/application.js": {
-    "indent": {
-      "count": 1
-    }
-  },
   "src/console/controller/cleancontroller.js": {
     "no-dupe-else-if": {
       "count": 1
