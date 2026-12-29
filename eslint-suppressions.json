@@ -31,10 +31,5 @@
     "semi": {
       "count": 2
     }
-  },
-  "webpack.config.js": {
-    "quotes": {
-      "count": 1
-    }
   }
 }
