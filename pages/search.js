@@ -121,12 +121,12 @@ for (var i = 0; i < externalButtons.length; i++) {
 document.addEventListener('auxclick', (event) => {
     if (event.target.localName === 'a') {
         event.preventDefault();
-        return
+        return;
     }
     var parent = event.target.parentElement;
     if (parent.localName === 'a') {
         event.preventDefault();
-        return
+        return;
     }
 }, false);
 

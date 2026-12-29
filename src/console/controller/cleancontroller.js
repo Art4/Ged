@@ -104,7 +104,7 @@ CleanController.prototype.cleanPreviousRevisionOfDraft = function(draft, input, 
         if (f.getRevision() === revision && f.getExtension().toLowerCase() === 'dft') {
             nearest_file = f;
         }
-        return (f.getRevision() === prev_revision)
+        return (f.getRevision() === prev_revision);
     });
 
     files.forEach((f) => {
@@ -158,7 +158,7 @@ CleanController.prototype.cleanPreviousRevisionOfDraft = function(draft, input, 
     });
 
     output.end(nearest_file.getName() + ' bereinigt');
-}
+};
 
 // export the class
 module.exports = CleanController;

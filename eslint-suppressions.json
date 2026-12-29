@@ -1,27 +1,2 @@
 {
-  "pages/search.js": {
-    "semi": {
-      "count": 2
-    }
-  },
-  "pages/settings.js": {
-    "semi": {
-      "count": 2
-    }
-  },
-  "src/console/controller/cleancontroller.js": {
-    "semi": {
-      "count": 2
-    }
-  },
-  "src/console/controller/listcontroller.js": {
-    "semi": {
-      "count": 1
-    }
-  },
-  "src/window-utils.js": {
-    "semi": {
-      "count": 2
-    }
-  }
 }

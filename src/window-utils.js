@@ -145,7 +145,7 @@ Utils.createWindows = function(isDevEnv) {
     });
 
     // and load the index.html of the app.
-    mainWindow.loadFile('pages/search.html')
+    mainWindow.loadFile('pages/search.html');
 
     // Open the DevTools if in dev environment
     if (isDevEnv) {
@@ -157,7 +157,7 @@ Utils.createWindows = function(isDevEnv) {
         // Dereference the window object, usually you would store windows
         // in an array if your app supports multi windows, this is the time
         // when you should delete the corresponding element.
-        mainWindow = null
+        mainWindow = null;
     });
 
     // Save new position if the window is moved.
