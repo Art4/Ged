@@ -46,7 +46,7 @@ Application.prototype.setupCommander = function(output) {
             program.output.end(str);
         },
         writeErr: function(str) {
-             program.output.end(str);
+            program.output.end(str);
         },
         outputError: function(err) {
             program.output.end(err);

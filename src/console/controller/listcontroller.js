@@ -76,7 +76,7 @@ ListController.prototype.listSearchMatchesOfDraft = function(draft, input, outpu
 
     // Nichts anzeigen
     output.end('');
-}
+};
 
 // export the class
 module.exports = ListController;
