@@ -111,9 +111,6 @@ CleanController.prototype.cleanPreviousRevisionOfDraft = function(draft, input, 
         if (f.getExtension().toLowerCase() === 'dft') {
             writeprotect_files.push(f);
         }
-        else if (f.getExtension().toLowerCase() === 'dft') {
-            ignore_files.push(f);
-        }
         else if (f.getExtension().toLowerCase() === 'tif') {
             ignore_files.push(f);
         }

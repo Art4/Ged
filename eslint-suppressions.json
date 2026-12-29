@@ -10,9 +10,6 @@
     }
   },
   "src/console/controller/cleancontroller.js": {
-    "no-dupe-else-if": {
-      "count": 1
-    },
     "semi": {
       "count": 2
     }
