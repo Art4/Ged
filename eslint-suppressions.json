@@ -1,9 +1,4 @@
 {
-  "main.js": {
-    "no-undef": {
-      "count": 1
-    }
-  },
   "pages/search.js": {
     "semi": {
       "count": 2
