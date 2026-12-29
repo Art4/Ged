@@ -41,8 +41,8 @@ function StringInput(query) {
     }
 
     // Format 12345[/0][/3][.dft]
-    var regex = /^(\d{5})(\/[0-9a-z]{1})?(\/[0-9a-z]{1})?(\.[a-z]{1,3})?$/i;
-    var results = regex.exec(this.query);
+    regex = /^(\d{5})(\/[0-9a-z]{1})?(\/[0-9a-z]{1})?(\.[a-z]{1,3})?$/i;
+    results = regex.exec(this.query);
 
     if (results) {
         this.identifier = results[1];

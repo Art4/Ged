@@ -19,11 +19,6 @@
       "count": 1
     }
   },
-  "src/console/stringinput.js": {
-    "no-redeclare": {
-      "count": 2
-    }
-  },
   "src/window-utils.js": {
     "semi": {
       "count": 2
